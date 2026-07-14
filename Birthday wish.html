@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>System Access</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  background: black;
+  color: lime;
+  font-family: monospace;
+  overflow: hidden;
+}
+
+/* HACK SCREEN */
+#hack {
+  padding: 20px;
+  white-space: pre-line;
+  font-size: 16px;
+}
+
+/* FINAL SCREEN */
+#birthday {
+  display: none;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff0080, #7928ca);
+  color: white;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+h1 {
+  font-size: 50px;
+  animation: pop 1s ease infinite alternate;
+}
+
+p {
+  font-size: 20px;
+}
+
+@keyframes pop {
+  from { transform: scale(1); }
+  to { transform: scale(1.1); }
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  background: white;
+  color: black;
+  border-radius: 20px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div id="hack"></div>
+
+<div id="birthday">
+  <h1>🎉 HAPPY BIRTHDAY 🎉</h1>
+  <p>Bro 😆 You just got PRANKED!</p>
+  <p>Wishing you an amazing year ahead 💖</p>
+  <button onclick="location.reload()">Prank Again 😈</button>
+</div>
+
+<script>
+const text = [
+"Connecting to device...",
+"Access granted ✔",
+"Bypassing security...",
+"Injecting virus...",
+"Downloading personal data...",
+"Accessing camera...",
+"Uploading to dark web...",
+"WARNING ⚠ SYSTEM COMPROMISED",
+"Deleting system files..."
+];
+
+let i = 0;
+let hackDiv = document.getElementById("hack");
+
+function typeLine() {
+  if(i < text.length) {
+    hackDiv.innerHTML += text[i] + "\\n";
+    i++;
+    setTimeout(typeLine, 800);
+  } else {
+    setTimeout(showBirthday, 2000);
+  }
+}
+
+function showBirthday() {
+  document.body.style.overflow = "auto";
+  document.getElementById("hack").style.display = "none";
+  let b = document.getElementById("birthday");
+  b.style.display = "flex";
+}
+
+typeLine();
+
+/* FAKE ALERT SOUND */
+setTimeout(() => {
+  alert("⚠ WARNING: Your device is being hacked!");
+}, 2500);
+</script>
+
+</body>
+</html>
